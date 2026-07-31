@@ -39,7 +39,9 @@ function createItem() {
     const li =
         document.createElement("li");
 
-    li.textContent = value;
+    li.innerHTML =
+        value +
+        ' <button onclick="deleteItem(this)">Delete</button>';
 
     li.onclick = function() {
         selectedItem = li;
@@ -59,6 +61,9 @@ function updateItem() {
     }
 }
 
+function deleteItem(btn) {
+    btn.parentElement.remove();
+}
 </script>
 
 </body>
