@@ -8,6 +8,7 @@ body {
     font-family: Arial;
     padding: 20px;
 }
+
 button {
     margin: 5px;
     padding: 10px;
@@ -20,11 +21,16 @@ button {
 <h1>CRUD App</h1>
 
 <input id="item" placeholder="Enter item">
+
 <button onclick="createItem()">Create</button>
+<button onclick="updateItem()">Update</button>
 
 <ul id="list"></ul>
 
 <script>
+
+let selectedItem = null;
+
 function createItem() {
 
     const value =
@@ -35,9 +41,24 @@ function createItem() {
 
     li.textContent = value;
 
+    li.onclick = function() {
+        selectedItem = li;
+        document.getElementById("item").value =
+            li.textContent;
+    };
+
     document.getElementById("list")
         .appendChild(li);
 }
+
+function updateItem() {
+
+    if (selectedItem) {
+        selectedItem.textContent =
+            document.getElementById("item").value;
+    }
+}
+
 </script>
 
 </body>
